@@ -1,146 +1,225 @@
-/* ===== Base commune à toutes les pages ===== */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap');
 
 :root {
-    --encre: #1c2433;
-    --gris: #5b6578;
-    --marine: #0f2557;
-    --accent: #2557d6;
-    --accent-fonce: #1a42a8;
-    --fond: #f3f5f9;
-    --ligne: #dde2ec;
-    --serif: 'IBM Plex Serif', Georgia, serif;
+    --violet-nuit: #1b0b3a;
+    --violet-profond: #2d1160;
+    --violet-vif: #6d35d8;
+    --violet-clair: #a78bfa;
+    --lavande: #e9e2ff;
+    --lavande-douce: #bdb0e6;
+
+    --cyan: #22e4ff;
+    --cyan-clair: #8df3ff;
+    --bleu-electrique: #3b82ff;
+
+    --verre-fond: rgba(255, 255, 255, 0.06);
+    --verre-fond-fort: rgba(255, 255, 255, 0.10);
+    --verre-bordure: rgba(255, 255, 255, 0.14);
+    --ombre-violette: 0 20px 50px rgba(10, 2, 35, 0.45);
+
+    --police-titre: 'Sora', 'Segoe UI', sans-serif;
+    --police-texte: 'Manrope', 'Segoe UI', Roboto, Arial, sans-serif;
+
+    --rayon-grand: 20px;
+    --rayon-moyen: 14px;
+    --rayon-petit: 10px;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
+    min-height: 100vh;
     margin: 0;
-    font-family: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
-    background: var(--fond);
-    color: var(--encre);
+    font-family: var(--police-texte);
+    font-size: 1.05rem;
     line-height: 1.75;
+    color: var(--lavande);
+    background-color: var(--violet-nuit);
+    background-image:
+        radial-gradient(60rem 40rem at 10% -10%, rgba(109, 53, 216, 0.65), transparent 60%),
+        radial-gradient(50rem 40rem at 100% 10%, rgba(59, 130, 255, 0.28), transparent 60%),
+        radial-gradient(50rem 40rem at 50% 110%, rgba(167, 139, 250, 0.40), transparent 60%);
+    background-attachment: fixed;
 }
 
-/* --- Navigation --- */
+p {
+    max-width: 70ch;
+    margin: 0 0 1rem;
+}
+
+strong {
+    font-weight: 700;
+    color: var(--cyan-clair);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
 .navbar {
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 0.4rem 1rem;
-    background: var(--marine);
-    box-shadow: 0 2px 12px rgba(15, 37, 87, 0.25);
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.7rem 1rem;
+    background: rgba(27, 11, 58, 0.65);
+    border-bottom: 1px solid var(--verre-bordure);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
 }
 
 .navbar a {
-    color: #c9d3ec;
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    color: var(--lavande-douce);
     text-decoration: none;
-    font-weight: 500;
-    padding: 0.7rem 1.1rem;
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
+    border-radius: 999px;
+    transition: color 0.25s, background 0.25s, box-shadow 0.25s;
 }
 
 .navbar a:hover,
-.navbar a:focus-visible { color: #fff; border-color: rgba(255, 255, 255, 0.5); outline: none; }
-.navbar a.active { color: #fff; border-color: #fff; }
+.navbar a:focus-visible {
+    color: #fff;
+    background: var(--verre-fond-fort);
+    outline: none;
+}
 
-/* --- Titre de page --- */
+.navbar a.active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--violet-vif), var(--bleu-electrique));
+    box-shadow: 0 0 18px rgba(59, 130, 255, 0.55);
+}
+
 .titre-principal {
     margin: 0;
-    padding: 3rem 1rem 0.5rem;
+    padding: 3.5rem 1rem 0.5rem;
     text-align: center;
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    color: var(--marine);
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff 20%, var(--cyan-clair) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .titre-principal::after {
     content: "";
     display: block;
-    width: 56px;
-    height: 3px;
-    margin: 1rem auto 0;
-    background: var(--accent);
+    width: 72px;
+    height: 4px;
+    margin: 1.1rem auto 0;
+    background: linear-gradient(90deg, var(--violet-clair), var(--cyan));
     border-radius: 2px;
+    box-shadow: 0 0 14px var(--cyan);
 }
 
-/* --- Conteneur (apparition unique au chargement) --- */
 .container {
-    max-width: 880px;
-    margin: 2rem auto 4rem;
-    padding: 2.5rem;
-    background: #fff;
-    border: 1px solid var(--ligne);
-    border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(15, 37, 87, 0.06);
-    animation: apparition 0.7s ease-out both;
+    max-width: 920px;
+    margin: 2.5rem auto 4rem;
+    padding: 2.75rem;
+    background: var(--verre-fond);
+    border: 1px solid var(--verre-bordure);
+    border-radius: var(--rayon-grand);
+    box-shadow: var(--ombre-violette);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    animation: apparition 0.8s ease-out both;
 }
 
 h2 {
-    margin: 0 0 1rem;
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    color: var(--marine);
+    margin: 0 0 1.1rem;
+    font-family: var(--police-titre);
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #fff;
 }
 
-p { margin: 0 0 1rem; max-width: 70ch; }
-strong { color: var(--marine); font-weight: 600; }
-
-/* --- Accueil --- */
 .profil {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
 .photo-profil {
     flex-shrink: 0;
-    width: 180px;
-    height: 180px;
+    width: 200px;
+    height: 200px;
     object-fit: cover;
     border-radius: 50%;
-    border: 4px solid #fff;
-    box-shadow: 0 0 0 2px var(--accent), 0 8px 20px rgba(15, 37, 87, 0.15);
+    border: 4px solid var(--violet-nuit);
+    box-shadow:
+        0 0 0 3px var(--cyan),
+        0 0 32px rgba(34, 228, 255, 0.45),
+        0 18px 40px rgba(10, 2, 35, 0.5);
 }
 
 .section-illustree {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--ligne);
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+    background: var(--verre-fond);
+    border: 1px solid var(--verre-bordure);
+    border-radius: var(--rayon-moyen);
 }
 
-.section-illustree p { margin: 0; }
+.section-illustree p {
+    margin: 0;
+}
 
 .image-illustration {
     flex-shrink: 0;
-    width: 150px;
-    height: 150px;
+    width: 140px;
+    height: 140px;
+    padding: 0.5rem;
     object-fit: contain;
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: var(--rayon-moyen);
 }
 
 @keyframes apparition {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: none; }
 }
 
 @media (max-width: 640px) {
-    .container { margin: 1rem; padding: 1.5rem; }
-    .profil, .section-illustree { flex-direction: column; text-align: center; }
-    .navbar a { padding: 0.6rem 0.7rem; font-size: 0.9rem; }
+    .container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .profil,
+    .section-illustree {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar a {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
-
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
