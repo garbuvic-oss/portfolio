@@ -1,4 +1,3 @@
-/* ===== Page Centres d'intérêt ===== */
 .passion-section {
     display: flex;
     align-items: center;
@@ -7,32 +6,49 @@
 
 .image-passion {
     flex-shrink: 0;
-    width: 160px;
+    width: 170px;
     height: auto;
+    padding: 0.75rem;
     object-fit: contain;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: var(--rayon-moyen);
 }
 
-.passion-texte p { margin: 0; }
+.passion-texte p {
+    margin: 0;
+}
 
-.titre-valeurs { margin-top: 2.5rem; }
+.titre-valeurs {
+    margin-top: 2.75rem;
+}
 
 .liste-valeurs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.1rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .liste-valeurs li {
-    padding: 1rem 1.2rem;
-    background: var(--fond);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 6px 6px 0;
+    padding: 1.1rem 1.3rem;
     line-height: 1.6;
+    background: var(--verre-fond);
+    border: 1px solid var(--verre-bordure);
+    border-left: 4px solid var(--cyan);
+    border-radius: var(--rayon-petit);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.liste-valeurs li:hover {
+    background: rgba(34, 228, 255, 0.14);
+    box-shadow: 0 0 22px rgba(34, 228, 255, 0.35);
+    transform: translateX(4px);
 }
 
 @media (max-width: 640px) {
-    .passion-section { flex-direction: column; }
+    .passion-section {
+        flex-direction: column;
+    }
 }

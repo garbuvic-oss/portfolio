@@ -81,25 +81,48 @@ a:focus-visible {
 }
 
 .navbar a {
+    position: relative;
+    isolation: isolate;
     padding: 0.55rem 1.1rem;
     font-weight: 600;
     color: var(--lavande-douce);
     text-decoration: none;
     border-radius: 999px;
-    transition: color 0.25s, background 0.25s, box-shadow 0.25s;
+    transition: color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-.navbar a:hover,
-.navbar a:focus-visible {
-    color: #fff;
-    background: var(--verre-fond-fort);
-    outline: none;
+.navbar a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--cyan), var(--bleu-electrique));
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
 .navbar a.active {
     color: #fff;
     background: linear-gradient(135deg, var(--violet-vif), var(--bleu-electrique));
     box-shadow: 0 0 18px rgba(59, 130, 255, 0.55);
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+    color: var(--violet-nuit);
+    outline: none;
+    box-shadow:
+        0 0 0 1px rgba(141, 243, 255, 0.7),
+        0 0 20px rgba(34, 228, 255, 0.85),
+        0 0 46px rgba(59, 130, 255, 0.55),
+        inset 0 0 14px rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.navbar a:hover::before,
+.navbar a:focus-visible::before {
+    opacity: 1;
 }
 
 .titre-principal {

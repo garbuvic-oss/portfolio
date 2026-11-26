@@ -1,20 +1,41 @@
-/* ===== Page CV ===== */
-.cv-telechargement { margin: 2rem 0; }
+.container {
+    max-width: 680px;
+    padding: 3.5rem 2.5rem;
+    text-align: center;
+}
+
+.container p {
+    margin-inline: auto;
+}
+
+.cv-telechargement {
+    margin: 2.25rem 0 2.75rem;
+}
 
 .btn-download {
     display: inline-block;
-    padding: 0.9rem 2rem;
-    background: var(--accent);
+    padding: 1.1rem 2.5rem;
+    font-weight: 700;
     color: #fff;
     text-decoration: none;
-    font-weight: 600;
-    border-radius: 6px;
-    box-shadow: 0 4px 10px rgba(37, 87, 214, 0.25);
-    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    background: linear-gradient(135deg, var(--violet-vif), var(--bleu-electrique));
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(109, 53, 216, 0.5);
+    transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 
-.btn-download:hover {
-    background: var(--accent-fonce);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(37, 87, 214, 0.3);
+.btn-download:hover,
+.btn-download:focus-visible {
+    color: var(--violet-nuit);
+    background: linear-gradient(135deg, var(--bleu-electrique), var(--cyan));
+    box-shadow: 0 0 30px rgba(34, 228, 255, 0.7);
+    transform: translateY(-3px);
+}
+
+.container > p:last-child {
+    margin-bottom: 0;
+    padding-top: 1.75rem;
+    font-size: 0.95rem;
+    color: var(--lavande-douce);
+    border-top: 1px solid var(--verre-bordure);
 }
